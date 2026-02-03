@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Break Input Board</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>Break Input Board</h1>
+        <p class="subtle">Public board - Real-time updates</p>
+      </div>
+      <div class="status">
+        <span id="conn-dot" class="dot"></span>
+        <span id="conn-text">Connecting...</span>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <button id="refresh-btn" class="btn">Refresh</button>
+      <button id="admin-toggle" class="btn btn-ghost">Admin View</button>
+      <button id="seed-btn" class="btn btn-ghost hidden">Seed Slots</button>
+      <div id="admin-tools" class="admin-tools hidden">
+        <button id="reset-btn" class="btn btn-danger">Reset All</button>
+      </div>
+      <div class="legend">
+        <span class="pill available">Empty</span>
+        <span class="pill mine">Yours</span>
+        <span class="pill taken">Taken</span>
+      </div>
+    </section>
+    <div id="notice" class="notice hidden"></div>
+
+    <main class="layout">
+      <section id="left-board" class="panel board-panel">
+        <div class="panel-header">
+          <h2>Break</h2>
+          <span class="panel-sub">Sri Lanka & Bangladesh</span>
+        </div>
+        <div id="break-board" class="board"></div>
+      </section>
+
+      <section class="panel info-panel">
+        <div class="panel-header">
+          <h2>Live Overview</h2>
+          <span class="panel-sub" id="date-label"></span>
+        </div>
+        <div class="info-stack">
+          <div class="info-card">
+            <h3>Total Break</h3>
+            <p id="filled-count">0</p>
+            <span class="note">Break section only</span>
+          </div>
+          <div class="info-card">
+            <h3>Slots Open</h3>
+            <p id="open-count">0</p>
+            <span class="note">Break section only</span>
+          </div>
+          <div class="info-card">
+            <h3>Agent on Adhoc</h3>
+            <p id="mine-count">0</p>
+            <span class="note">Additional task section</span>
+          </div>
+        </div>
+        <div class="info-banner">
+          <p>Tip: click any cell to add or clear a name.</p>
+        </div>
+      </section>
+
+      <section id="right-board" class="panel board-panel">
+        <div class="panel-header">
+          <h2>Additional Task</h2>
+          <span class="panel-sub">Mirror slots</span>
+        </div>
+        <div id="task-board" class="board"></div>
+      </section>
+    </main>
+
+    <section id="history" class="history hidden">
+      <h2>History</h2>
+      <div class="history-controls">
+        <button id="history-refresh" class="btn btn-ghost">Reload</button>
+      </div>
+      <div id="history-table" class="history-table"></div>
+    </section>
+
+    <section id="admin-panel" class="admin-panel hidden">
+      <h2>Admin Controls</h2>
+      <div class="admin-card">
+        <h3>Agents</h3>
+        <div class="agent-form">
+          <input id="agent-name-input" type="text" placeholder="Agent name" />
+          <button id="agent-add" class="btn">Add Agent</button>
+        </div>
+        <div id="agent-list" class="agent-list"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Public board - changes save instantly</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
